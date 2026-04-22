@@ -1,0 +1,157 @@
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Mail, Github, Linkedin } from "lucide-react";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7 } }
+};
+
+export default function Portfolio() {
+  return (
+    <div className="bg-white text-gray-800 font-sans">
+
+      {/* HERO */}
+      <section className="h-screen flex flex-col justify-center items-center text-center px-6">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="text-5xl md:text-6xl font-bold"
+        >
+          Hafsa Mazhar
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
+          className="mt-4 text-xl md:text-2xl"
+        >
+          Turning data into decisions — and chaos into clarity.
+        </motion.p>
+
+        <p className="mt-3 text-gray-500">
+          Austin, TX · Open to Data & Business Analyst Roles
+        </p>
+
+        <div className="flex gap-4 mt-6">
+          <Button>Let’s Connect</Button>
+          <Button variant="outline">View Resume</Button>
+        </div>
+      </section>
+
+      {/* STORY */}
+      <section className="py-24 px-6 max-w-4xl mx-auto">
+        <motion.h2 variants={fadeUp} initial="hidden" whileInView="show" className="text-3xl font-semibold mb-8">
+          My Story
+        </motion.h2>
+
+        <motion.div variants={fadeUp} initial="hidden" whileInView="show" className="space-y-6 text-lg leading-relaxed">
+          <p>
+            I did not start in data. I started in operations — managing projects, coordinating teams, and learning firsthand how decisions get made (and how they go wrong without the right information).
+          </p>
+
+          <p>
+            At Jerome Environmental Services, I led a field team of 7 technicians, juggling 15+ concurrent projects a month. I kept things running with Salesforce, Asana, and a lot of Excel.
+          </p>
+
+          <p>
+            That experience taught me something important: the people closest to the work rarely have the data they need to make confident calls.
+          </p>
+
+          <p>
+            That realization brought me to analytics.
+          </p>
+
+          <p>
+            I went back to school, picked up SQL, Tableau, R, and Python — and discovered I was good at turning messy numbers into clear stories.
+          </p>
+
+          <p>
+            Now I build dashboards, forecast trends, and surface insights that help people move faster with more confidence.
+          </p>
+
+          <p className="font-medium">
+            I am currently finishing my MS in Business Analytics at Canisius University, and I am the kind of analyst who has actually managed people, budgets, and chaos — not just spreadsheets.
+          </p>
+        </motion.div>
+      </section>
+
+      {/* VALUE STRIP */}
+      <section className="py-16 bg-gray-50 text-center">
+        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto px-6">
+          {["Leading teams", "Turning data into insight", "Driving better decisions"].map((item, i) => (
+            <motion.div
+              key={i}
+              whileHover={{ scale: 1.05 }}
+              className="bg-white p-8 rounded-2xl shadow-sm"
+            >
+              <p className="text-xl font-medium">{item}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section className="py-24 px-6">
+        <h2 className="text-3xl font-semibold text-center mb-12">Selected Work</h2>
+
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {[
+            {
+              title: "Sales Intelligence",
+              desc: "Identified seasonal revenue dips across 20+ accounts and proposed pricing strategies to stabilize growth."
+            },
+            {
+              title: "KPI Dashboard",
+              desc: "Built a dynamic dashboard that reduced defects by 22% and improved operational visibility."
+            },
+            {
+              title: "Forecasting Models",
+              desc: "Analyzed 30 years of housing data to predict regional market trends using R."
+            }
+          ].map((proj, i) => (
+            <motion.div
+              key={i}
+              whileHover={{ y: -10 }}
+              className="bg-white p-6 rounded-2xl shadow-md"
+            >
+              <h3 className="font-semibold text-xl mb-2">{proj.title}</h3>
+              <p className="text-gray-600">{proj.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* CURRENT */}
+      <section className="py-24 bg-gray-50 text-center px-6">
+        <h2 className="text-3xl font-semibold mb-6">Currently Learning</h2>
+        <p className="max-w-2xl mx-auto text-lg">
+          Currently enrolled in the McKinsey Forward 10-week program, building practical skills in AI, structured problem-solving, and communication.
+        </p>
+      </section>
+
+      {/* SKILLS */}
+      <section className="py-24 px-6 text-center">
+        <h2 className="text-3xl font-semibold mb-8">Skills & Tools</h2>
+        <p className="text-lg">
+          SQL · Tableau · Excel · R · Python · Salesforce · Asana · Data Storytelling
+        </p>
+      </section>
+
+      {/* CONTACT */}
+      <section className="py-24 text-center">
+        <h2 className="text-3xl font-semibold">Let’s build something meaningful</h2>
+
+        <div className="flex justify-center gap-6 mt-6">
+          <Mail />
+          <Linkedin />
+          <Github />
+        </div>
+
+        <p className="mt-4">hafsamazhar89@gmail.com</p>
+      </section>
+    </div>
+  );
+}
